@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSmart Bottle - BMC Dashboard</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"Poppins",sans-serif;}
+  body {
+    background: linear-gradient(135deg,#d2f3ff,#e9fff4);
+    overflow-x:hidden; color:#004d40; position:relative;
+  }
+
+  /* Partículas leves no fundo */
+  body::before {
+    content:"";position:fixed;top:0;left:0;width:100%;height:100%;
+    background:radial-gradient(circle,rgba(255,255,255,0.15) 1px,transparent 1px);
+    background-size:50px 50px;
+    z-index:0;
+    animation: moveParticles 30s linear infinite;
+  }
+  @keyframes moveParticles { 0%{background-position:0 0;}100%{background-position:1000px 1000px;} }
+
+  header {
+    text-align:center;padding:30px 20px;
+    background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);
+    position:sticky;top:0;z-index:1000;
+    box-shadow:0 4px 6px rgba(0,0,0,0.1);
+  }
+  h1 {
+    font-size:2.5rem;
+    background:linear-gradient(90deg,#00bcd4,#00e676);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    font-weight:800;letter-spacing:1.5px;
+  }
+
+  .canvas-container {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;padding:40px 20px;max-width:1200px;margin:0 auto;
+    z-index:1;position:relative;
+  }
+
+  .box {
+    background:linear-gradient(145deg,#ffffff,#f0f7f5);
+    padding:25px 20px;border-radius:16px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:all 0.4s ease; cursor:pointer;
+    border:1px solid #e0f2f1; position:relative; overflow:hidden;
+  }
+
+  .box h2 {
+    font-size:1.4rem;color:#00796b;margin-bottom:12px;
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;
+  }
+
+  /* Ícones animados continuamente */
+  .box[data-icon] h2::before {
+    content: attr(data-icon);
+    display:inline-block; animation: floatIcon 2s ease-in-out infinite;
+  }
+  @keyframes floatIcon {0%,100%{transform:translateY(0);}50%{transform:translateY(-5px) rotate(10deg);}}
+
+  ul {list-style:none;margin-top:10px;padding-left:0; max-height:0; overflow:hidden; transition:max-height 0.5s ease;}
+  ul li {margin-bottom:10px;line-height:1.5;position:relative;padding-left:30px;transition:transform 0.3s ease,color 0.3s ease;}
+  ul li::before {content:"✔";position:absolute;left:0;color:#00bfa5;font-weight:bold; transition:transform 0.3s ease,color 0.3s ease;}
+
+  /* Hover efeitos */
+  .box:hover {transform:translateY(-8px) scale(1.03); box-shadow:0 12px 25px rgba(0,0,0,0.15);}
+  .box:hover ul li{transform:translateX(5px);color:#00796b;}
+  .box:hover ul li::before{transform:scale(1.3); color:#00e676;}
+
+  /* Box expandido ao clicar */
+  .box.expanded ul{max-height:500px;}
+
+  .animate {opacity:0;transform:translateY(25px);transition:all 0.7s ease-out;}
+  .animate.visible{opacity:1;transform:translateY(0);}
+
+  footer {
+    text-align:center;padding:22px 10px;font-size:0.95rem;
+    color:#026b63;background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(6px);margin-top:40px;z-index:1;position:relative;
+  }
+
+  @media(max-width:768px){h1{font-size:2rem;}.canvas-container{gap:18px;padding:30px 15px;}}
+  @media(max-width:480px){.box{padding:18px 15px;}.box h2{font-size:1.25rem;}}
+</style>
+</head>
+<body>
+<header><h1>EcoSmart Bottle - BMC Dashboard</h1></header>
+
+<div class="canvas-container">
+  <div class="box animate" data-icon="🤝">
+    <h2>Parcerias Principais</h2>
+    <ul>
+      <li>Fornecedores de sensores inteligentes</li>
+      <li>Fabricantes de garrafas sustentáveis</li>
+      <li>Startups de tecnologia verde</li>
+      <li>Influenciadores de saúde e sustentabilidade</li>
+      <li>Plataformas de e-commerce</li>
+    </ul>
+  </div>
+  <div class="box animate" data-icon="⚙️">
+    <h2>Atividades Principais</h2>
+    <ul>
+      <li>Produção dos componentes físicos</li>
+      <li>Marketing e campanhas ambientais</li>
+      <li>Suporte técnico ao cliente</li>
+      <li>Atualizações do software/app</li>
+    </ul>
+  </div>
+  <div class="box animate" data-icon="💧">
+    <h2>Proposta de Valor</h2>
+    <ul>
+      <li>Monitoramento do consumo diário de água</li>
+      <li>Lembretes via app</li>
+      <li>Impacto ambiental positivo</li>
+      <li>Hábitos saudáveis e sustentáveis</li>
+    </ul>
+  </div>
+  <div class="box animate" data-icon="🤝">
+    <h2>Relacionamento com Cliente</h2>
+    <ul>
+      <li>Atendimento via chat e app</li>
+      <li>Programa de fidelidade “Refill Points”</li>
+      <li>Comunidade online eco-friendly</li>
+      <li>E-mails com estatísticas de uso</li>
+    </ul>
+  </div>
+  <div class="box animate" data-icon="📢">
+    <h2>Canais</h2>
+    <ul>
+      <li>Site oficial</li>
+      <li>Aplicativo Android e iOS</li>
+      <li>Redes sociais</li>
+      <li>Marketplaces</li>
+    </ul>
+  </div>
+  <div class="box animate" data-icon="🎯">
+    <h2>Segmentos de Cliente</h2>
+    <ul>
+      <li>Jovens adultos fitness</li>
+      <li>Atletas</li>
+      <li>Escolas e universidades</li>
+      <li>Empresas com programas de sustentabilidade</li>
+      <li>Consumidores tech-friendly</li>
+    </ul>
+  </div>
+  <div class="box animate" data-icon="💰">
+    <h2>Estrutura de Custos</h2>
+    <ul>
+      <li>Produção e montagem</li>
+      <li>Desenvolvimento do app</li>
+      <li>Marketing</li>
+      <li>Logística</li>
+      <li>Suporte e atualizações</li>
+    </ul>
+  </div>
+  <div class="box animate" data-icon="🔧">
+    <h2>Recursos Principais</h2>
+    <ul>
+      <li>Equipe de desenvolvimento</li>
+      <li>Tecnologia IoT</li>
+      <li>App mobile</li>
+      <li>Marca e design exclusivo</li>
+      <li>Materiais recicláveis</li>
+    </ul>
+  </div>
+  <div class="box animate" data-icon="📈">
+    <h2>Fontes de Receita</h2>
+    <ul>
+      <li>Venda da EcoSmart Bottle</li>
+      <li>Assinatura premium no app</li>
+      <li>Venda de acessórios</li>
+      <li>Licenciamento da tecnologia</li>
+    </ul>
+  </div>
+</div>
+
+<footer>© 2025 EcoSmart Bottle - Criado com inovação e sustentabilidade.</footer>
+
+<script>
+  // Animação ao scroll
+  const elements = document.querySelectorAll('.animate');
+  const revealOnScroll = () => {
+    const windowHeight = window.innerHeight;
+    elements.forEach(el=>{
+      const elTop = el.getBoundingClientRect().top;
+      if(elTop < windowHeight-50){el.classList.add('visible');}
+    });
+  };
+  window.addEventListener('scroll',revealOnScroll);
+  revealOnScroll();
+
+  // Expandir card ao clicar
+  const boxes = document.querySelectorAll('.box');
+  boxes.forEach(box=>{
+    box.addEventListener('click',()=>{
+      box.classList.toggle('expanded');
+    });
+  });
+</script>
+</body>
+</html>
+
+
